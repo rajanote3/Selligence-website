@@ -14,9 +14,9 @@ The demo runs locally with fictional, prewritten cases. It makes no model calls.
 
 1. Open index.html locally. No build, account or API key is needed.
 2. Run `node check.cjs` with Node.js 20 or newer.
-3. Compare the launch commit with the next revision. The revised demo adds the initial brief and the risk behind each acceptance criterion.
+3. Review the four scenarios in the browser. The revised demo adds the initial brief and the risk behind each acceptance criterion.
 
-The checks cover scenario changes, selection state, anchor targets, PDF presence and the script hash. They do not test browser rendering. The live site and this review branch can differ. GitHub does not automatically deploy changes.
+The checks cover scenario changes, selection state, anchor targets, PDF presence and the script hash. They do not test browser rendering. The main branch is the source of truth for website code and assets. The current host publishes approved releases manually. See [the release process](RELEASING.md).
 
 ## Release checklist
 

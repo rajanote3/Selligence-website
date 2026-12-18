@@ -1,0 +1,16 @@
+const fs = require('node:fs')
+const path = require('node:path')
+const os = require('node:os')
+const {execFileSync} = require('node:child_process')
+process.chdir(__dirname)
+const git = (...args) => execFileSync('git', args, {encoding:'utf8'}).trim()
+if (git('status','--porcelain')) throw Error('Use a clean checkout before packaging.')
+require('./check.cjs')
+const commit = git('rev-parse','HEAD')
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'selligence-'+commit.slice(0,8)+'-'))
+for (const file of ['index.html','_headers','Capabilities.pdf']) {
+  const data = execFileSync('git',['show', 'HEAD:'+file],{maxBuffer: 16*1024*1024})
+  fs.writeFileSync(path.join(dir,file),data)
+}
+console.log('Source commit',commit)
+console.log('Release folder',dir)
