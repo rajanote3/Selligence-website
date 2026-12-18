@@ -11,7 +11,7 @@
 
 ## Publish and verify
 
-1. From a clean checkout of that commit run `node release.cjs`. This checks the site and writes only the three public files to a new folder outside the repository.
-2. Use the printed folder as the input for the existing Selligence hosting project's dist directory. Preserve its hosting configuration, domain mappings and access settings. Review the diff and publish through the existing host.
+1. From a clean checkout of that commit run `node release.cjs`. This checks the site and writes only the public site assets to a new folder outside the repository.
+2. Use the printed folder as the input for the existing Selligence hosting project's dist directory. Preserve the Google verification file in the hosting project and keep it out of the public repository. Preserve its hosting configuration, domain mappings and access settings. Review the diff and publish through the existing host.
 3. Verify both HTTPS addresses, download Capabilities.pdf and check the scenarios. Compare the page source with the approved HTML allowing for scripts appended by the host. Record the hosting version and commit together in the release notes.
 4. If a release fails, restore the prior working hosting version, revert the change through a reviewed GitHub pull request and verify again.
