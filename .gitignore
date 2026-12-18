@@ -1,0 +1,6 @@
+.env*
+*.pem
+*.key
+.openai/
+node_modules/
+private/
