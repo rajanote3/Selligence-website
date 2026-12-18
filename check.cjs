@@ -16,3 +16,16 @@ for(const [i,key] of ['progress','private','twice','access'].entries()){
  for(const id of ['brief','risk','story','test','ask'])assert(fields[id].textContent.length>10)
 }
 console.log('Passed four scenarios, selection state, links, PDF presence and script policy checks.')
+
+const canonical='https://selligence.com.au/'
+assert.deepEqual([...page.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(m=>m[1]),[canonical])
+assert(!/noindex/i.test(page))
+const graph=JSON.parse(page.split('<script type="application/ld+json">')[1].split('</script>')[0])['@graph']
+assert(graph.some(n=>n['@type']==='Organization' && n.url===canonical && n.legalName==='Selligence Pty Ltd'))
+assert(graph.some(n=>n['@type']==='WebSite' && n.url===canonical))
+assert(fs.existsSync('selligence.svg'))
+const robots=fs.readFileSync('robots.txt','utf8')
+assert(robots.includes('Sitemap: '+canonical+'sitemap.xml') && !/Disallow: *\//i.test(robots))
+const xml=fs.readFileSync('sitemap.xml','utf8')
+assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<[/]loc>/g)].map(m=>m[1]),[canonical])
+console.log('Passed canonical URL, crawl rules, organisation, website, icon and sitemap checks.')

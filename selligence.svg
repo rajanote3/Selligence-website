@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Selligence Signature">
+<defs><linearGradient id="silk" x1="0" y1="1" x2=".85" y2="0"><stop stop-color="#a460ff"/><stop offset=".48" stop-color="#645aff"/><stop offset="1" stop-color="#5af6ff"/></linearGradient></defs>
+<path fill="url(#silk)" d="M91 5H45C13 5 0 41 28 54L60 68 19 68 6 95H51C88 95 98 58 71 46L39 32H78Z"/>
+<path fill="#11143b" opacity=".55" d="M39 32L71 46Q83 52 84 63L39 43Q31 39 39 32Z"/>
+<path fill="#70ecff" d="M81 21Q82 36 96 37Q82 39 81 53Q79 39 66 37Q79 35 81 21Z"/>
+</svg>
