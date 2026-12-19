@@ -1,4 +1,4 @@
-<!doctype html><html lang="en-AU"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rff9Ykgkwr0BFSQ27Y/BkTkDD0H6KjYi5zcNM5Bh6ww='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Consulting Studio | Business Requirements &amp; Readiness | Selligence</title>
+<!doctype html><html lang="en-AU"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1hr2RpMZg51RN1YFmJvREgsUgfeQkXuUknm/1ZlunF8=' 'sha256-rff9Ykgkwr0BFSQ27Y/BkTkDD0H6KjYi5zcNM5Bh6ww='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'self'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Consulting Studio | Business Requirements &amp; Readiness | Selligence</title>
 <meta name="description" content="Explore requirements, acceptance tests and AI pilot readiness with two free tools that run in your browser.">
 <link rel="canonical" href="https://selligence.com.au/ai-lab">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
@@ -97,7 +97,7 @@ input{accent-color:#806bff}
 <path fill="url(#silk)" d="M91 5H45C13 5 0 41 28 54L60 68 19 68 6 95H51C88 95 98 58 71 46L39 32H78Z"/>
 <path fill="#11143b" opacity=".55" d="M39 32L71 46Q83 52 84 63L39 43Q31 39 39 32Z"/>
 <path fill="#70ecff" d="M81 21Q82 36 96 37Q82 39 81 53Q79 39 66 37Q79 35 81 21Z"/>
-</svg>Selligence</a><nav><a href="/#services">Services</a><a href="/">Home</a><a href="/#work">How we work</a><a href="/#cases">Case studies</a></nav><a class="outline" href="https://calendar.app.google/YF18xXgqWVNUicjs9" target="_blank" rel="noopener noreferrer">Book a call ↗</a></header>
+</svg>Selligence</a><nav><a href="/#services">Services</a><a href="/">Home</a><a href="/insights">Insights</a><a href="/#cases">Case studies</a></nav><a class="outline" href="https://calendar.app.google/YF18xXgqWVNUicjs9" target="_blank" rel="noopener noreferrer">Book a call ↗</a></header>
 <main class="lab">
 <div class="mast"><small>SELLIGENCE &nbsp; / &nbsp; AI CONSULTING STUDIO</small>
 <h1>From brief to <em>blueprint.</em></h1>
@@ -129,7 +129,22 @@ input{accent-color:#806bff}
 <div class="actions"><button class="button" id="download">Download PDF ↓</button><button id="copy">Copy report</button><button id="print">Print / Save PDF</button>
 <textarea id="notes" hidden readonly aria-label="Report text"></textarea><span id="copyState" role="status"></span>
 <p>Want a second opinion? Book a call or send an enquiry. Your report stays here unless you share it.</p><a class="button" href="/?service=ai-and-automation#contact">Discuss with Selligence ↗</a></div></div>
-</div></div></main><footer><a href="https://www.linkedin.com/in/rajasm/">LinkedIn recommendations ↗</a>Selligence Pty Ltd · Est. 2007 · Melbourne, Australia<a href="/Capabilities.pdf">Capability statement (PDF)</a><a href="#">Back to top ↑</a></footer>
+</div></div></main><footer><a href="/insights">Insights &amp; templates</a><a href="https://www.linkedin.com/in/rajasm/">LinkedIn recommendations ↗</a>Selligence Pty Ltd · Est. 2007 · Melbourne, Australia<a href="/Capabilities.pdf">Capability statement (PDF)</a><a href="#">Back to top ↑</a></footer><aside style="width:89%;max-width:1240px;margin:0 auto 32px;font-size:14px;color:#bfc6dc">We count page views and selected clicks in daily totals. Our analytics use no cookies and store no visitor IDs, briefs or form answers.</aside><script data-count>(() => {
+  if(navigator.doNotTrack==='1'||navigator.globalPrivacyControl||navigator.webdriver)return
+  const count=event=>fetch('/events/'+event,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{})
+  const page=location.pathname.replace(/^\//,'').replace(/\.html$/,'')||'index'
+  if(/^[a-z-]+$/.test(page))count('view-'+page)
+  document.addEventListener('click',e=>{
+    const el=e.target.closest('a,button')
+    if(!el)return
+    if(el.tagName==='BUTTON'){
+      if(['generative','analyse','download','score'].includes(el.id))count('studio-'+el.id)
+    }else if(el.hostname==='calendar.app.google')count('booking-click')
+    else if(el.hostname==='docs.google.com')count('enquiry-click')
+    else if(el.hasAttribute('download')||el.pathname==='/Capabilities.pdf')count('file-'+el.pathname.slice(1))
+  })
+})()
+</script>
 <script>// Local nearest-neighbour retrieval over curated examples. No network calls.
 const library = [
  ['Wallet checkout','wallet checkout loyalty points gift cards giftcard QR redeem rewards purchase shopper payment tender discount coupon',
