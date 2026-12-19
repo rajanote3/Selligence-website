@@ -40,7 +40,7 @@ for(const [name,html] of Object.entries(services)){
 assert.equal(page.match(/class="skills"/g).length,6)
 assert(fs.readFileSync('favicon.png').readUInt32BE(16)===192)
 assert(page.includes('id="enquiry"'))
-assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<[/]loc>/g)].map(m=>m[1]),[canonical,...Object.keys(services).map(n=>canonical+n.slice(0,-5)),canonical+'ai-lab',...require('./insights.cjs').routes.map(x=>canonical+x)])
+assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<[/]loc>/g)].map(m=>m[1]),[canonical,...Object.keys(services).map(n=>canonical+n.slice(0,-5)),canonical+'ai-lab',...require('./insights.cjs').routes.map(x=>canonical+x),canonical+'portfolio'])
 console.log('Passed canonical URL, crawl rules, organisation, website, icon and sitemap checks.')
 
 const cases = page.split('id="cases"')[1].split('Raja’s earlier career')[0]
@@ -183,4 +183,27 @@ steps[4].onclick()
 previous.onclick()
 assert(!screens[3].hidden)
 console.log('Passed both six-stage paths, resources, restart, selection and back navigation.')
+
+
+const portfolio=require('./portfolio.cjs'),folio=portfolio.render(page)
+assert(folio.includes('rel="canonical" href="'+canonical+'portfolio"'))
+for(const s of [folio,fs.readFileSync('_headers','utf8')])assert(s.includes(portfolio.hash))
+assert.equal((folio.match(/<article data-skills/g)||[]).length,5)
+assert.equal((folio.match(/<figure>/g)||[]).length,4)
+assert.equal((folio.match(/<button data-matrix/g)||[]).length,8)
+const newButton=dataset=>({dataset,setAttribute(k,v){this[k]=v},getAttribute(k){return this[k]}})
+const filters=['All',...portfolio.skills].map(filter=>newButton({filter}))
+const matrix=portfolio.skills.map(matrix=>newButton({matrix}))
+const projects=portfolio.projects.map(r=>({dataset:{skills:r[7]}}))
+const selection={'[data-filter]':filters,'[data-skills]':projects,'[data-matrix]':matrix}
+require('node:vm').runInNewContext(portfolio.js,{document:{querySelectorAll:s=>selection[s],getElementById:()=>({focus(){}})}})
+for(const [i,b] of matrix.entries()){
+ b.onclick()
+ assert.equal(projects.filter(r=>!r.hidden).length,[4,1,3,1,5,3,2,1][i])
+ assert.equal(filters[i+1]['aria-pressed'],'true')
+ b.onclick()
+ assert(projects.every(r=>!r.hidden))
+}
+assert(fs.readFileSync('Capabilities.pdf').toString('latin1').includes('/Count 5'))
+console.log('Passed experience filters, matrix, recommendations and capability statement checks.')
 
