@@ -91,3 +91,14 @@ for(let n=0;n<729;n++){
  assert.equal(r.stage==='Consider a limited pilot',r.total===12)
 }
 console.log('Passed local matching, fallback, script policy and all 729 assessment combinations.')
+
+const booking='https://calendar.app.google/YF18xXgqWVNUicjs9',enquiryURL='https://docs.google.com/forms/d/e/1FAIpQLSfUownFWq8yLiOfdDbOZRFPnVYVUM6dcC73oNWSlFunlon_bg/viewform'
+for(const html of [page,lab,...Object.values(services)]){
+ assert(html.includes('href="'+booking+'" target="_blank" rel="noopener noreferrer">Book a call'))
+ assert(!/docs\.google\.com\/(spreadsheets|forms\/d\/(?!e\/))/.test(html))
+}
+assert(page.includes('href="'+enquiryURL+'" target="_blank" rel="noopener noreferrer"'))
+assert(page.includes('Weekdays from 6 to 8 pm Melbourne time'))
+assert(page.includes('30-minute Google Meet'))
+assert(page.includes('<details class="mail">'))
+console.log('Passed public booking links, responder link, email fallback and private link exclusions.')
