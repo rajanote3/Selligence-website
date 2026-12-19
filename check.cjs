@@ -7,7 +7,7 @@ for(const [,id] of page.matchAll(/href="#([^"]+)"/g))assert(page.includes('id="'
 assert(fs.existsSync('Capabilities.pdf'))
 const fields={},buttons=Array.from(page.matchAll(/<button>/g),()=>({setAttribute(k,v){this[k]=v}}))
 assert.equal(buttons.length,4)
-require('node:vm').runInNewContext(script,{document:{querySelectorAll:()=>buttons,getElementById(id){assert(page.includes('id="'+id+'"'));return fields[id]??={}}}})
+require('node:vm').runInNewContext(script.split('function revealStudy')[0],{document:{querySelectorAll:()=>buttons,getElementById(id){assert(page.includes('id="'+id+'"'));return fields[id]??={}}}})
 for(const [i,key] of ['progress','private','twice','access'].entries()){
  buttons[i].onclick()
  assert.equal(buttons[i]['aria-pressed'],'true')
@@ -27,7 +27,19 @@ assert(fs.existsSync('selligence.svg'))
 const robots=fs.readFileSync('robots.txt','utf8')
 assert(robots.includes('Sitemap: '+canonical+'sitemap.xml') && !/Disallow: *\//i.test(robots))
 const xml=fs.readFileSync('sitemap.xml','utf8')
-assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<[/]loc>/g)].map(m=>m[1]),[canonical])
+const services=require('./services.cjs').render(page)
+assert.equal(Object.keys(services).length,6)
+for(const [name,html] of Object.entries(services)){
+ assert(page.includes('href="/'+name+'"'))
+ assert(html.includes('rel="canonical" href="'+canonical+name+'"'))
+ assert(html.includes('href="/?service='+name.slice(0,-5)+'#contact"'))
+ assert(html.includes('href="/favicon.png"'))
+ assert(html.includes('<h1>') && html.includes('Deliverables'))
+}
+assert.equal(page.match(/class="skills"/g).length,6)
+assert(fs.readFileSync('favicon.png').readUInt32BE(16)===192)
+assert(page.includes('id="enquiry"'))
+assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<[/]loc>/g)].map(m=>m[1]),[canonical,...Object.keys(services).map(n=>canonical+n)])
 console.log('Passed canonical URL, crawl rules, organisation, website, icon and sitemap checks.')
 
 const cases = page.split('id="cases"')[1].split('Raja’s earlier career')[0]
@@ -36,4 +48,24 @@ for (const label of ['Coles Pay','NAB · Virtual cards','ANZ · Responsible lend
   assert(cases.includes('<summary><small>'+label))
 }
 assert(page.includes('href="#cases"'))
+console.log('Passed service pages, skills explorer, enquiry and favicon checks.')
 console.log('Passed case study and navigation checks.')
+
+const titles=['Business Analysis','Product Management','Banking & Finance','Payments','Digital Transformation','Artificial Intelligence']
+const slugs=['business-analysis','product-management','banking-and-lending','payments','digital-transformation','ai-and-automation']
+const cards=page.split('<div class="areas">')[1].split('</section>')[0].split('</article>')
+titles.forEach((title,i)=>{
+ assert(cards[i].includes('<h3>'+title+'</h3>'))
+ assert(cards[i].includes('href="/'+slugs[i]+'.html"'))
+})
+const controls={topic:{options:[{value:'payments'}],selectedOptions:[{textContent:'Payments'}]},message:{value:'Check A & B?'},copytext:{focus(){}},draft:{},compose:{},status:{},copy:{},enquiry:{}}
+require('node:vm').runInNewContext(script.slice(script.indexOf('function revealStudy')),{
+ window:{addEventListener(){}},location:{hash:'',search:'?service=payments'},URLSearchParams,
+ document:{getElementById:id=>controls[id]}
+})
+assert.equal(controls.topic.value,'payments')
+controls.enquiry.onsubmit({preventDefault(){}})
+assert.equal(controls.draft.hidden,false)
+assert.equal(new URL(controls.compose.href).pathname,'info@selligence.com.au')
+assert(new URL(controls.compose.href).searchParams.get('body').includes('Check A & B?'))
+console.log('Passed each service card destination and enquiry draft tests.')
