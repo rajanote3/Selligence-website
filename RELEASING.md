@@ -4,9 +4,9 @@
 
 ## Change and review
 
-1. Start a branch from current main. Edit the HTML, assets and checks together. Never commit hosting credentials, verification values or private client documents.
+1. Start a branch from current main. Edit service content in services.cjs and homepage HTML, assets and checks together. Never commit hosting credentials, verification values or private client documents.
 2. Run `node check.cjs` with Node 20 or newer. If inline JavaScript changes, update its SHA-256 in both index.html and _headers using LF line endings.
-3. Preview at phone and desktop widths. Check navigation, four scenarios, contact link and PDF. Describe the change and test results in a pull request.
+3. Preview at phone and desktop widths. Check navigation, six generated service pages, skills links, four scenarios, email draft and copy controls and PDF. Describe the change and test results in a pull request.
 4. Merge after review. Record the full main commit ID for deployment.
 
 ## Publish and verify
