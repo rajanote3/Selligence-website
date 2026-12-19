@@ -29,3 +29,11 @@ assert(robots.includes('Sitemap: '+canonical+'sitemap.xml') && !/Disallow: *\//i
 const xml=fs.readFileSync('sitemap.xml','utf8')
 assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<[/]loc>/g)].map(m=>m[1]),[canonical])
 console.log('Passed canonical URL, crawl rules, organisation, website, icon and sitemap checks.')
+
+const cases = page.split('id="cases"')[1].split('Raja’s earlier career')[0]
+assert.equal((cases.match(/<details/g)||[]).length,4)
+for (const label of ['Coles Pay','NAB · Virtual cards','ANZ · Responsible lending','ANZ · Digital banking']) {
+  assert(cases.includes('<summary><small>'+label))
+}
+assert(page.includes('href="#cases"'))
+console.log('Passed case study and navigation checks.')
