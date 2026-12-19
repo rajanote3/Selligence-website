@@ -40,7 +40,7 @@ for(const [name,html] of Object.entries(services)){
 assert.equal(page.match(/class="skills"/g).length,6)
 assert(fs.readFileSync('favicon.png').readUInt32BE(16)===192)
 assert(page.includes('id="enquiry"'))
-assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<[/]loc>/g)].map(m=>m[1]),[canonical,...Object.keys(services).map(n=>canonical+n.slice(0,-5)),canonical+'ai-lab'])
+assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<[/]loc>/g)].map(m=>m[1]),[canonical,...Object.keys(services).map(n=>canonical+n.slice(0,-5)),canonical+'ai-lab',...require('./insights.cjs').routes.map(x=>canonical+x)])
 console.log('Passed canonical URL, crawl rules, organisation, website, icon and sitemap checks.')
 
 const cases = page.split('id="cases"')[1].split('Raja’s earlier career')[0]
@@ -138,3 +138,17 @@ async function simulateModel(state){
  assert.equal(released,2)
 }
 Promise.all(['available','downloadable'].map(simulateModel)).then(()=>console.log('Passed studio PDF, structured report and simulated model checks.')).catch(error=>{console.error(error);process.exitCode=1})
+
+const guides=require('./insights.cjs'),output=guides.render(page)
+assert.equal(Object.keys(output).length,6)
+for(const [f] of guides.resources){
+ assert.equal(fs.readFileSync(f).toString('ascii',0,2),'PK')
+ assert(output['insights.html'].includes('download href="/'+f+'"'))
+}
+for(const [f,h] of Object.entries({...services,...output,'index.html':page,'ai-lab.html':lab})){
+ const body=h.split('<script data-count>')[1].split('</script>')[0]
+ assert(h.includes("sha256-"+require('crypto').createHash('sha256').update(body).digest('base64')))
+ assert(h.includes('href="/insights"'))
+ if(output[f])assert(h.includes('rel="canonical" href="'+canonical+f.slice(0,-5)+'"'))
+}
+console.log('Passed guide, download and analytics checks.')
