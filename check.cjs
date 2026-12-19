@@ -152,3 +152,35 @@ for(const [f,h] of Object.entries({...services,...output,'index.html':page,'ai-l
  if(output[f])assert(h.includes('rel="canonical" href="'+canonical+f.slice(0,-5)+'"'))
 }
 console.log('Passed guide, download and analytics checks.')
+
+const journeyCode=page.split('<script data-method>')[1].split('</script>')[0]
+const integrity='sha256-'+require('node:crypto').createHash('sha256').update(journeyCode).digest('base64')
+for(const file of [page,fs.readFileSync('_headers','utf8')])assert(file.includes(integrity))
+const journey=page.split('<section id="method">')[1].split('</section>')[0]
+const steps=[...journey.matchAll(/data-step data-title="([^"]+)"/g)].map(m=>({dataset:{title:m[1]},setAttribute(k,v){this[k]=v},focus(){}}))
+const screens=[...journey.matchAll(/<article data-panel[\s\S]*?<\/article>/g)].map(([content])=>({content}))
+assert.equal(steps.length,6)
+assert.equal(screens.length,6)
+const choices=screens.flatMap(()=>[{value:'wallet'},{value:'agent'}])
+const forward={},previous={},method={
+ querySelectorAll:s=>({'[data-step]':steps,'[data-panel]':screens,input:choices})[s],
+ querySelector:s=>({'[data-next]':forward,'[data-back]':previous,'.steps':{scrollIntoView(){}}})[s]
+}
+require('node:vm').runInNewContext(journeyCode,{document:{getElementById:()=>method}})
+for(const value of ['agent','wallet']){
+ method.onchange({target:{type:'radio',value}})
+ assert.equal(choices.filter(r=>r.checked&&r.value===value).length,6)
+ for(const [i,screen] of screens.entries()){
+  assert.deepEqual(screens.filter(s=>!s.hidden),[screen])
+  assert.equal(steps[i]['aria-pressed'],'true')
+  assert(screen.content.includes('class="shop"')&&screen.content.includes('class="agent"'))
+  assert(fs.existsSync(screen.content.match(/download href="\/([^"]+)"/)[1]))
+  forward.onclick()
+ }
+ assert(previous.disabled)
+}
+steps[4].onclick()
+previous.onclick()
+assert(!screens[3].hidden)
+console.log('Passed both six-stage paths, resources, restart, selection and back navigation.')
+
