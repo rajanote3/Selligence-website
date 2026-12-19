@@ -46,7 +46,7 @@ const root='https://selligence.com.au/'
 function render(home){
  const files={}
  for(const [slug,title,headline,description,skills,one,two,deliverable,proof,id] of data){
-  const url=root+slug+'.html'
+  const url=root+slug
   const heading=title+' in Melbourne | Selligence'
   const meta=title+' for Australian teams. '+deliverable
   const schema={'@context':'https://schema.org','@type':'Service',name:title,url,description,provider:{'@type':'Organization',name:'Selligence Pty Ltd',url:root},areaServed:'Australia'}
