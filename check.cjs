@@ -40,7 +40,7 @@ for(const [name,html] of Object.entries(services)){
 assert.equal(page.match(/class="skills"/g).length,6)
 assert(fs.readFileSync('favicon.png').readUInt32BE(16)===192)
 assert(page.includes('id="enquiry"'))
-assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<[/]loc>/g)].map(m=>m[1]),[canonical,...Object.keys(services).map(n=>canonical+n.slice(0,-5))])
+assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<[/]loc>/g)].map(m=>m[1]),[canonical,...Object.keys(services).map(n=>canonical+n.slice(0,-5)),canonical+'ai-lab'])
 console.log('Passed canonical URL, crawl rules, organisation, website, icon and sitemap checks.')
 
 const cases = page.split('id="cases"')[1].split('Raja’s earlier career')[0]
@@ -70,3 +70,24 @@ assert.equal(controls.draft.hidden,false)
 assert.equal(new URL(controls.compose.href).pathname,'info@selligence.com.au')
 assert(new URL(controls.compose.href).searchParams.get('body').includes('Check A & B?'))
 console.log('Passed each service card destination and enquiry draft tests.')
+const lab=fs.readFileSync('ai-lab.html','utf8').replace(/\r\n/g,'\n')
+const code=lab.split('<script>')[1].split('</script>')[0]
+const digest=require('node:crypto').createHash('sha256').update(code).digest('base64')
+for(const file of [lab,fs.readFileSync('_headers','utf8')])assert(file.includes('sha256-'+digest))
+assert(page.includes('href="/ai-lab"'))
+assert(lab.includes('href="https://selligence.com.au/ai-lab"'))
+assert(!/innerHTML|fetch\(|localStorage|sessionStorage|sendBeacon/.test(code))
+new (require('node:vm').Script)(code)
+const tools=require('node:vm').runInNewContext(code.split('const el=id=>')[0]+';({draft,matchBrief,assess})')
+assert.equal(tools.matchBrief('wallet checkout with loyalty and gift cards')[0].entry[0],'Wallet checkout')
+assert.equal(tools.matchBrief('mortgage loan applications')[0].entry[0],'Credit applications')
+assert(tools.draft('paint a mural').includes('Discovery needed'))
+assert.throws(()=>tools.assess([1,2]))
+for(let n=0;n<729;n++){
+ const a=Array.from({length:6},(_,i)=>Math.floor(n/3**i)%3)
+ const r=tools.assess(a)
+ assert.equal(r.total,a.reduce((x,y)=>x+y,0))
+ assert.equal(r.stage==='Resolve safeguards first',[1,2,5].some(i=>a[i]<2))
+ assert.equal(r.stage==='Consider a limited pilot',r.total===12)
+}
+console.log('Passed local matching, fallback, script policy and all 729 assessment combinations.')

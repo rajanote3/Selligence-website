@@ -40,7 +40,7 @@ const data = [
 'Choose a task such as drafting an acceptance test. Document the manual steps, sensitive inputs and decisions that must stay with a person.',
 'Compare draft outputs against agreed examples. Record missing rules and incorrect assumptions, then decide whether the time saved warrants a pilot.',
 'A proposed pilot scope, evaluation checklist and human approval steps. This capability is in development.',
-'Illustrative requirements review','demo']
+'Assess AI readiness','demo']
 ]
 const root='https://selligence.com.au/'
 function render(home){
@@ -55,7 +55,7 @@ function render(home){
    .replace(/property="og:title" content="[^"]*"/,'property="og:title" content="'+heading+'"')
    .replaceAll(root+'"',url+'"').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,'<script type="application/ld+json">'+JSON.stringify(schema)+'</script>')
    .replaceAll('href="#','href="/#').replace('href="/#"','href="/"')
-  const link='/#'+id
+  const link=id==='demo'?'/ai-lab#readiness':'/#'+id
   files[slug+'.html']=head+`<main>
 <section class="service"><a class="accent" href="/#services">← All services</a>
 <h1>${title}</h1><p class="lead">${headline}</p><p>${description}</p>
