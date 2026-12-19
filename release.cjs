@@ -8,7 +8,7 @@ if (git('status','--porcelain')) throw Error('Use a clean checkout before packag
 require('./check.cjs')
 const commit = git('rev-parse','HEAD')
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'selligence-'+commit.slice(0,8)+'-'))
-for (const file of ['index.html','_headers','Capabilities.pdf','sitemap.xml','robots.txt','selligence.svg','favicon.png']) {
+for (const file of ['index.html','_headers','Capabilities.pdf','sitemap.xml','robots.txt','selligence.svg','favicon.png','ai-lab.html']) {
   const data = execFileSync('git',['show', 'HEAD:'+file],{maxBuffer: 16*1024*1024})
   fs.writeFileSync(path.join(dir,file),data)
 }
