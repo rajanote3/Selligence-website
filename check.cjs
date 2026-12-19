@@ -78,10 +78,10 @@ assert(page.includes('href="/ai-lab"'))
 assert(lab.includes('href="https://selligence.com.au/ai-lab"'))
 assert(!/innerHTML|fetch\(|localStorage|sessionStorage|sendBeacon/.test(code))
 new (require('node:vm').Script)(code)
-const tools=require('node:vm').runInNewContext(code.split('const el=id=>')[0]+';({draft,matchBrief,assess})')
+const tools=require('node:vm').runInNewContext(code.split('const el=id=>')[0]+';({examples,matchBrief,assess,makeReportPDF,pack,sections})')
 assert.equal(tools.matchBrief('wallet checkout with loyalty and gift cards')[0].entry[0],'Wallet checkout')
 assert.equal(tools.matchBrief('mortgage loan applications')[0].entry[0],'Credit applications')
-assert(tools.draft('paint a mural').includes('Discovery needed'))
+assert(tools.examples('paint a mural').includes('How should it work?'))
 assert.throws(()=>tools.assess([1,2]))
 for(let n=0;n<729;n++){
  const a=Array.from({length:6},(_,i)=>Math.floor(n/3**i)%3)
@@ -102,3 +102,39 @@ assert(page.includes('Weekdays from 6 to 8 pm Melbourne time'))
 assert(page.includes('30-minute Google Meet'))
 assert(page.includes('<details class="mail">'))
 console.log('Passed public booking links, responder link, email fallback and private link exclusions.')
+// Check both report paths. Simulate the optional browser API without network access.
+const sample=tools.examples('wallet checkout gift card retry payment')
+assert.equal(sample.length,36)
+assert(sample.includes('FR-01  /  Core workflow'))
+assert(sample.includes('AC-02  /  Acceptance criteria for US-02'))
+assert.throws(()=>tools.pack('brief',{},'AI'))
+const pdf=tools.makeReportPDF('Requirements',sample,'19 Dec 2026')
+assert(pdf.startsWith('%PDF-1.4')&&pdf.endsWith('%%EOF\n'))
+assert.equal(pdf.slice(parseInt(pdf.split('startxref\n')[1]),-1).slice(0,4),'xref')
+assert(!pdf.includes('/JavaScript'))
+async function simulateModel(state){
+ const elements={}
+ const element=()=>({style:{},value:'',append(){},insertBefore(){},setAttribute(){},replaceChildren(){},focus(){},setCustomValidity(){},reportValidity(){return true}})
+ const mockDoc={createElement:element,getElementById:id=>elements[id]??=element()}
+ let released=0,malformed=false
+ const LanguageModel={availability:async()=>state,create:async opts=>({
+  prompt:async(text,{responseConstraint})=>{
+   assert(text.includes('wallet'))
+   if(malformed)return '{}'
+   return JSON.stringify(Object.fromEntries(responseConstraint.required.map(k=>[k,'Example '+k])))
+  },destroy(){released++}
+ })}
+ require('node:vm').runInNewContext(code,{LanguageModel,location:{hash:''},document:mockDoc,AbortController,setTimeout,clearTimeout})
+ await new Promise(resolve=>setImmediate(resolve))
+ assert.equal(elements.generative.hidden,false)
+ elements.example.onclick()
+ await elements.generative.onclick()
+ assert(elements.notes.value.includes('Example story1'))
+ assert(elements.notes.value.includes('AI draft'))
+ malformed=true
+ await elements.generative.onclick()
+ assert(elements.report.hidden)
+ assert(elements.progress.textContent.includes('could not complete'))
+ assert.equal(released,2)
+}
+Promise.all(['available','downloadable'].map(simulateModel)).then(()=>console.log('Passed studio PDF, structured report and simulated model checks.')).catch(error=>{console.error(error);process.exitCode=1})
