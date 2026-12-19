@@ -30,8 +30,9 @@ const xml=fs.readFileSync('sitemap.xml','utf8')
 const services=require('./services.cjs').render(page)
 assert.equal(Object.keys(services).length,6)
 for(const [name,html] of Object.entries(services)){
- assert(page.includes('href="/'+name+'"'))
- assert(html.includes('rel="canonical" href="'+canonical+name+'"'))
+ const route=name.slice(0,-5)
+ assert(page.includes('href="/'+route+'"'))
+ assert(html.includes('rel="canonical" href="'+canonical+route+'"'))
  assert(html.includes('href="/?service='+name.slice(0,-5)+'#contact"'))
  assert(html.includes('href="/favicon.png"'))
  assert(html.includes('<h1>') && html.includes('Deliverables'))
@@ -39,7 +40,7 @@ for(const [name,html] of Object.entries(services)){
 assert.equal(page.match(/class="skills"/g).length,6)
 assert(fs.readFileSync('favicon.png').readUInt32BE(16)===192)
 assert(page.includes('id="enquiry"'))
-assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<[/]loc>/g)].map(m=>m[1]),[canonical,...Object.keys(services).map(n=>canonical+n)])
+assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<[/]loc>/g)].map(m=>m[1]),[canonical,...Object.keys(services).map(n=>canonical+n.slice(0,-5))])
 console.log('Passed canonical URL, crawl rules, organisation, website, icon and sitemap checks.')
 
 const cases = page.split('id="cases"')[1].split('Raja’s earlier career')[0]
@@ -56,7 +57,7 @@ const slugs=['business-analysis','product-management','banking-and-lending','pay
 const cards=page.split('<div class="areas">')[1].split('</section>')[0].split('</article>')
 titles.forEach((title,i)=>{
  assert(cards[i].includes('<h3>'+title+'</h3>'))
- assert(cards[i].includes('href="/'+slugs[i]+'.html"'))
+ assert(cards[i].includes('href="/'+slugs[i]+'"'))
 })
 const controls={topic:{options:[{value:'payments'}],selectedOptions:[{textContent:'Payments'}]},message:{value:'Check A & B?'},copytext:{focus(){}},draft:{},compose:{},status:{},copy:{},enquiry:{}}
 require('node:vm').runInNewContext(script.slice(script.indexOf('function revealStudy')),{
