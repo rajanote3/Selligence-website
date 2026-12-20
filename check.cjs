@@ -40,7 +40,7 @@ for(const [name,html] of Object.entries(services)){
 assert.equal(page.match(/class="skills"/g).length,6)
 assert(fs.readFileSync('favicon.png').readUInt32BE(16)===192)
 assert(page.includes('id="enquiry"'))
-assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<[/]loc>/g)].map(m=>m[1]),[canonical,...Object.keys(services).map(n=>canonical+n.slice(0,-5)),canonical+'ai-lab',...require('./insights.cjs').routes.map(x=>canonical+x),canonical+'portfolio',...require('./business.cjs').routes.map(s=>canonical+s),...require('./industries.cjs').routes.map(s=>canonical+s)])
+assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<[/]loc>/g)].map(m=>m[1]),[canonical,...Object.keys(services).map(n=>canonical+n.slice(0,-5)),canonical+'ai-lab',...require('./insights.cjs').routes.map(x=>canonical+x),canonical+'portfolio',...require('./business.cjs').routes.map(s=>canonical+s),...require('./industries.cjs').routes.map(s=>canonical+s),canonical+'innovation'])
 console.log('Passed canonical URL, crawl rules, organisation, website, icon and sitemap checks.')
 
 const cases = page.split('id="cases"')[1].split('Raja’s earlier career')[0]
@@ -274,3 +274,23 @@ for(const [slug] of industry.sectors){
 }
 console.log('Passed industry links, image dimensions, metadata, FAQ and campaign checks.')
 
+
+{
+ const mod=require('./innovation.cjs'),nodes={},location={hash:''}
+ const el=id=>nodes[id]??={focus(){},querySelectorAll:()=>[],querySelector:()=>null,scrollIntoView(){}}
+ let refresh
+ require('vm').runInNewContext(mod.code,{location,document:{getElementById:el},window:{addEventListener:(n,fn)=>refresh=fn}})
+ const read=()=>nodes.panel.innerHTML
+ assert(read().includes('TC-01'))
+ for(const view of ['process','product','agents','explorer']){
+  location.hash='#'+view
+  refresh()
+  assert(!read().includes('undefined')&&read().length>400)
+  if(view==='process')for(let i=0;i<10;i++){
+   nodes.workflow.onchange({target:{value:String(i)}})
+   assert(read().includes('hours per month')&&!read().includes('NaN'))
+  }
+ }
+ assert(require('fs').readFileSync('_headers','utf8').includes(mod.hash))
+ console.log('Innovation Lab simulations and ten process comparisons passed')
+}
