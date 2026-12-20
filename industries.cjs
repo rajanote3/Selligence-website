@@ -1,0 +1,56 @@
+const root='https://selligence.com.au/'
+const sectors=[
+['banking-finance','Banking and finance','Banking transformation consulting in Melbourne','Trace a credit rule from application to decision.','Selligence helps Australian banking teams define lending controls, map application journeys and test changes to retail and business credit products.',
+'An applicant updates their income after submitting a card application. Which checks need to run again? We map the changed information to the decision it affects, identify who can review it and specify what evidence must remain available.',
+'Decision map|Connect each input to a rule, an owner and the point where it is checked.','Exception scenarios|Test missing documents, amended details and applications referred for review.','Release checklist|Agree on evidence for testing, readiness and post-launch review.',
+'ANZ credit assessment','credit','Raja traced how application information moved between systems and helped a test analyst interpret operating codes.','banking-and-lending','Banking and lending services','lending-document-review','Where to pilot AI in a lending workflow',
+'Can the same approach support small business lending?','Yes. Start with the business entity, applicants and authorised representatives. Map whose evidence is required at each step and who can resolve a gap. The bank remains responsible for policy and decisions.',
+'How do you work with sensitive application data?','Start with invented examples and a high-level process. Agree on access and handling requirements before reviewing any restricted material.'],
+['payments-fintech','Payments and fintech','Payments and digital wallet consulting in Australia','What happens when a payment times out?','Plan digital wallet implementation, card controls and payment recovery with a Melbourne payments consultant. Explore Selligence’s work on NAB virtual cards.',
+'A checkout times out just as the payment provider approves a purchase. The shopper, merchant and support team see different things. Before designing a retry button, we establish which record confirms payment and what each party can safely do next.',
+'Payment flow|Map authorisation, confirmation and reversal across the wallet and provider.','Recovery rules|Distinguish a confirmed decline from a delayed response and define when to retry.','Pilot plan|Rehearse a late approval and check that support can resolve it using the original reference.',
+'NAB corporate virtual cards','nab','Raja ran workshops, defined spending controls and reviewed tests and training materials for single-use virtual cards.','payments','Payments consulting','payment-status','Designing for the uncertain payment',
+'Can you help with a digital wallet pilot?','Yes. We define the pilot scope, agree on device and payment scenarios, and identify when the team should pause rollout.',
+'What should we bring to the first call?','Describe the payment method, the stage of delivery and one unresolved decision. Please leave out card details and transaction records.'],
+['retail-ecommerce','Retail and eCommerce','Retail checkout and eCommerce consulting','One basket, three ways to pay.','Design retail checkout journeys across loyalty, gift cards and payment cards. Explore Coles Pay experience and product management support from Selligence.',
+'A shopper applies a gift card and pays the balance by card. The second payment fails. Does checkout preserve the gift card balance, and can staff explain what happened? We follow that single basket from purchase through recovery and refund.',
+'Journey map|Compare what shoppers and staff see online and at the till.','Product priorities|Separate first-release essentials from features that can wait.','Acceptance tests|Check partial payments, accessible error messages and split refunds.',
+'Coles Pay','coles','As product owner, Raja mapped loyalty, gift card and payment journeys, working with accessibility specialists, vendors and engineers.','product-management','Product management','analyst-to-product-manager','Deciding what deserves the next release',
+'Can you compare online and in-store checkout?','Yes. We map a common scenario across both channels, then highlight where devices, staff roles and recovery options differ.',
+'How do you prioritise checkout changes?','We compare customer impact, likely reach and effort, then agree on guardrails such as payment accuracy and accessible recovery.'],
+['postal-logistics','Postal and logistics','Postal and logistics business analysis in Australia','When tracking and delivery disagree.','Selligence offers business analysis for postal and logistics services, covering tracking exceptions, operational handovers and customer notifications.',
+'Imagine a parcel marked delivered while the customer is still waiting. We would trace the scan, notification and support request to find the point where the records diverge. This is an illustrative scenario.',
+'Service blueprint|Map scan events, customer messages and handovers between teams.','Exception register|Define who investigates missing scans and contradictory updates.','Readiness review|Walk frontline teams through escalation paths and pilot feedback.',
+'Transferable experience','portfolio','Selligence engagements include Australia Post. The examples in our portfolio show how we approach requirements, handovers and testing across industries.','business-analysis','Business analysis','ai-for-business-analysts','Finding gaps in requirements',
+'Can we start with one operational exception?','Yes. Choose a recurring handover or tracking issue, agree on the expected outcome and test the revised process with frontline staff.',
+'Do we need to provide shipment data?','No. A fictional parcel journey is enough for an initial discussion. Leave names, addresses and tracking identifiers out of the enquiry.'],
+['enterprise-technology','Enterprise technology','Enterprise business analysis and AI consulting','Which tasks should a team automate?','Evaluate AI opportunities, modernise digital services and plan delivery with Selligence business analysis and product management consulting in Melbourne.',
+'A service team spends time summarising requests before assigning them. We compare a simpler form, routing rules and an AI-assisted draft. A trial should count time spent correcting errors as well as time saved writing.',
+'Workflow assessment|Observe where staff re-enter data or wait for a decision.','Options paper|Compare process changes, deterministic rules and AI assistance.','Pilot criteria|Agree on test cases, review responsibilities and a manual fallback.',
+'ANZ digital banking','digital','Raja translated website component requirements into stories and agreed on acceptance criteria with architecture, engineering and testing teams.','ai-and-automation','AI and automation','ai-pilot-readiness','Is your team ready for an AI pilot?',
+'Can you start without connecting to our systems?','Yes. A discovery workshop can use fictional requests and a process sketch to compare options and identify the evidence needed for a pilot.',
+'What if AI is unnecessary?','A clearer form or a business rule can be the better option. The recommendation explains the trade-off and how to test it.']]
+const routes=['industries',...sectors.map(s=>s[0])]
+const images=routes.map(r=>r+'.png')
+const share=url=>'<a class="accent" href="https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(url)+'" target="_blank" rel="noopener noreferrer">Share on LinkedIn ↗</a>'
+const links=skip=>'<div class="sectorLinks">'+sectors.filter(s=>s[0]!==skip).map(([slug,title,,,desc])=>'<a href="/'+slug+'"><b>'+title+' ↗</b><p>'+desc+'</p></a>').join('')+'</div>'
+function render(home){
+ const pages={}
+ for(const slug of routes){
+ const item=sectors.find(a=>a[0]===slug),url=root+slug
+ const [,name,title,question,desc,scenario,...more]=item||['','Industries','Industry consulting in Melbourne','Consulting by industry','Explore how Selligence helps banking, payments, retail, logistics and enterprise technology teams define requirements and plan delivery.']
+ const [one,two,three,caseTitle,proof,summary,service,serviceLabel,article,articleLabel,q1,a1,q2,a2]=more
+ const schema={'@context':'https://schema.org','@graph':[{'@type':item?'Service':'CollectionPage',name:title,url,description:desc,...(item?{provider:{'@type':'Organization',name:'Selligence Pty Ltd',url:root},areaServed:'Australia'}:{})},{'@type':'BreadcrumbList',itemListElement:[['Home',''],['Industries','industries'],...(item?[[name,slug]]:[])].map(([n,path],i)=>({'@type':'ListItem',position:i+1,name:n,item:root+path}))}]}
+ if(item)schema['@graph'].push({'@type':'FAQPage',mainEntity:[[q1,a1],[q2,a2]].map(([n,text])=>({'@type':'Question',name:n,acceptedAnswer:{'@type':'Answer',text}}))})
+ const head=home.split('<main>')[0].replace(/<title>.*?<\/title>/,'<title>'+title+' | Selligence</title>').replace(/(name="description"|property="og:description") content="[^"]*"/g,'$1 content="'+desc+'"').replace(/property="og:title" content="[^"]*"/,'property="og:title" content="'+title+'"').replaceAll(root+'"',url+'"').replace('content="'+root+'industries.png"','content="'+url+'.png"').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,'<script type="application/ld+json">'+JSON.stringify(schema)+'</script>').replaceAll('href="#','href="/#').replace('href="/#"','href="/"')
+ const body=item?`<section><a class="accent" href="/industries">← Industries</a><h1>${name} <em>consulting</em></h1><p class="lead">${desc}</p><div class="row"><a class="button" href="#discuss">Discuss your project ↓</a><a href="/${service}">${serviceLabel} →</a></div></section>
+ <section><small>Illustrative scenario</small><h2>${question}</h2><p>${scenario}</p><div class="areas">${[one,two,three].map((v,i)=>'<article><small>0'+(i+1)+'</small><h3>'+v.split('|')[0]+'</h3><p>'+v.split('|')[1]+'</p></article>').join('')}</div></section>
+ <section><small>Consulting experience</small><h2>${caseTitle}</h2><p>${summary}</p><div class="row"><a class="accent" href="${proof==='portfolio'?'/portfolio':'/#'+proof}">Explore the work →</a><a href="/${article}">${articleLabel} →</a></div></section>
+ <section><h2>Common questions</h2>${[[q1,a1],[q2,a2]].map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')}</section>`:`<section><small>Selligence / Melbourne, Australia</small><h1>Consulting by <em>industry</em></h1><p>${desc}</p>${links('')}</section>`
+ const match=pat=>home.match(pat)[1]
+ const booking=match(/href="(https:\/\/calendar\.app\.google\/[^"]+)/),enquiry=match(/href="(https:\/\/docs\.google\.com\/forms\/[^"]+)/)
+ pages[slug+'.html']=head+'<main class="sector">'+body+`<section id="discuss"><small>Work with Selligence</small><h2>Which decision is holding up delivery?</h2><p>Start with a general question. Keep customer data, financial records and internal plans private.</p><div class="row"><a class="button" href="${booking}" target="_blank" rel="noopener noreferrer">Book a call ↗</a><a href="${enquiry}" target="_blank" rel="noopener noreferrer">Send an enquiry ↗</a><a href="/work-with-selligence">Compare options →</a>${share(url)}</div></section></main>`+home.slice(home.indexOf('<footer>'),home.indexOf('<script>'))+'</html>'
+ }
+ return pages
+}
+module.exports={routes,images,sectors,render,share}

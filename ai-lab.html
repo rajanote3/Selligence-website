@@ -1,9 +1,11 @@
-<!doctype html><html lang="en-AU"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qVZnU8q16vy3sDp8+EB4uUjd1Dij262WTKR2ba/CXEM=' 'sha256-rff9Ykgkwr0BFSQ27Y/BkTkDD0H6KjYi5zcNM5Bh6ww='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'self'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Consulting Studio | Business Requirements &amp; Readiness | Selligence</title>
+<!doctype html><html lang="en-AU"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IFrDreLFv3Lhsm1+vaumX/NbNIHtKTFk2ChFmjCv0Kk=' 'sha256-rff9Ykgkwr0BFSQ27Y/BkTkDD0H6KjYi5zcNM5Bh6ww='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'self'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Consulting Studio | Business Requirements &amp; Readiness | Selligence</title>
 <meta name="description" content="Explore requirements, acceptance tests and AI pilot readiness with two free tools that run in your browser.">
 <link rel="canonical" href="https://selligence.com.au/ai-lab">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Selligence">
+<meta property="og:image" content="https://selligence.com.au/industries.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_AU">
 <meta property="og:url" content="https://selligence.com.au/ai-lab">
 <meta property="og:title" content="AI Business Analyst &amp; Readiness Assessment | Selligence">
@@ -129,16 +131,28 @@ footer{flex-wrap:wrap;gap:14px 24px}footer a{overflow-wrap:anywhere}</style>
 <div class="actions"><button class="button" id="download">Download PDF ↓</button><button id="copy">Copy report</button><button id="print">Print / Save PDF</button>
 <textarea id="notes" hidden readonly aria-label="Report text"></textarea><span id="copyState" role="status"></span>
 <p>Want a second opinion? Book a call or send an enquiry. Your report stays here unless you share it.</p><a class="button" href="/?service=ai-and-automation#contact">Discuss with Selligence ↗</a></div></div>
-</div></div></main><footer><a href="/work-with-selligence">Work with Selligence</a><a href="/trust">Trust centre</a><a href="/privacy">Privacy</a><a href="/responsible-ai">Responsible AI</a><a href="/terms">Terms</a><a href="/insights">Insights &amp; templates</a><a href="https://www.linkedin.com/in/rajasm/">LinkedIn recommendations ↗</a>Selligence Pty Ltd · Est. 2007 · Melbourne, Australia<a href="/Capabilities.pdf">Capability statement (PDF)</a><a href="#">Back to top ↑</a></footer><aside style="width:89%;max-width:1240px;margin:0 auto 32px;font-size:14px;color:#bfc6dc">We count page views and selected clicks in daily totals. Our analytics use no cookies and store no visitor IDs, briefs or form answers.</aside><script data-count>(() => {
+</div></div></main><footer><a href="/industries">Industries</a><a href="/work-with-selligence">Work with Selligence</a><a href="/trust">Trust centre</a><a href="/privacy">Privacy</a><a href="/responsible-ai">Responsible AI</a><a href="/terms">Terms</a><a href="/insights">Insights &amp; templates</a><a href="https://www.linkedin.com/in/rajasm/">LinkedIn recommendations ↗</a>Selligence Pty Ltd · Est. 2007 · Melbourne, Australia<a href="/Capabilities.pdf">Capability statement (PDF)</a><a href="#">Back to top ↑</a></footer><aside style="width:89%;max-width:1240px;margin:0 auto 32px;font-size:14px;color:#bfc6dc">We count page views and selected clicks in daily totals. Our analytics use no cookies and store no visitor IDs, briefs or form answers.</aside><script data-count>(() => {
   if(navigator.doNotTrack==='1'||navigator.globalPrivacyControl||navigator.webdriver)return
   const count=event=>fetch('/events/'+event,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{})
   const page=location.pathname.replace(/^\//,'').replace(/\.html$/,'')||'index'
   if(/^[a-z-]+$/.test(page))count('view-'+page)
+  const sectors=["banking-finance","payments-fintech","retail-ecommerce","postal-logistics","enterprise-technology"]
+  const params=new URLSearchParams(location.search)
+  const tagged=sectors.includes(page)&&params.get('utm_source')==='linkedin'&&params.get('utm_medium')==='organic_social'&&params.get('utm_campaign')==='industry_'+page
+  if(tagged)count('linkedin-'+page)
+  const source=document.referrer?new URL(document.referrer).hostname:''
+  if(['google.com','www.google.com','google.com.au','www.google.com.au'].includes(source))count('google-referral')
+  if(source==='www.linkedin.com'||source==='linkedin.com'||source==='lnkd.in')count('linkedin-referral')
   document.addEventListener('click',e=>{
     const summary=e.target.closest('summary')
     if(summary&&['coles','nab','credit','digital'].includes(summary.parentElement.id)&&!summary.parentElement.open)count('case-'+summary.parentElement.id)
     const el=e.target.closest('a,button')
     if(!el)return
+    if(el.hostname==='www.linkedin.com'&&el.pathname==='/sharing/share-offsite/')count('share-linkedin')
+    if(sectors.includes(page)&&['calendar.app.google','docs.google.com'].includes(el.hostname)){
+      count('interest-'+page)
+      if(tagged)count('linkedin-interest-'+page)
+    }
     if(el.tagName==='BUTTON'){
       if(['generative','analyse','download','score'].includes(el.id))count('studio-'+el.id)
     }else if(el.hostname==='calendar.app.google')count('booking-click')

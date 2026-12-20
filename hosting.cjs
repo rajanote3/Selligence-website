@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path')
 const [src,out]=process.argv.slice(2)
 const sql='CREATE TABLE daily_counts (day TEXT NOT NULL, event TEXT NOT NULL, total INTEGER NOT NULL, PRIMARY KEY(day,event));'
 const executive=require('./executive.cjs')
-const files={},events=['case-coles','case-nab','case-credit','case-digital','booking-click','enquiry-click','studio-score','studio-download','studio-generative','studio-analyse']
+const files={},events=["share-linkedin","linkedin-referral","google-referral","linkedin-banking-finance","interest-banking-finance","linkedin-interest-banking-finance","linkedin-payments-fintech","interest-payments-fintech","linkedin-interest-payments-fintech","linkedin-retail-ecommerce","interest-retail-ecommerce","linkedin-interest-retail-ecommerce","linkedin-postal-logistics","interest-postal-logistics","linkedin-interest-postal-logistics","linkedin-enterprise-technology","interest-enterprise-technology","linkedin-interest-enterprise-technology",'case-coles','case-nab','case-credit','case-digital','booking-click','enquiry-click','studio-score','studio-download','studio-generative','studio-analyse']
 const base='application/vnd.openxmlformats-officedocument.'
 const types={html:'text/html; charset=utf-8',xml:'application/xml',txt:'text/plain',png:'image/png',svg:'image/svg+xml',pdf:'application/pdf',docx:base+'wordprocessingml.document',xlsx:base+'spreadsheetml.sheet',pptx:base+'presentationml.presentation'}
 const headers=Object.fromEntries(fs.readFileSync(path.join(src,'_headers'),'utf8').trim().split(/\r?\n/).slice(1).map(l=>{const i=l.indexOf(':');return [l.slice(0,i).trim(),l.slice(i+1).trim()]}))
