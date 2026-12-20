@@ -4,6 +4,8 @@
   const page=location.pathname.replace(/^\//,'').replace(/\.html$/,'')||'index'
   if(/^[a-z-]+$/.test(page))count('view-'+page)
   document.addEventListener('click',e=>{
+    const summary=e.target.closest('summary')
+    if(summary&&['coles','nab','credit','digital'].includes(summary.parentElement.id)&&!summary.parentElement.open)count('case-'+summary.parentElement.id)
     const el=e.target.closest('a,button')
     if(!el)return
     if(el.tagName==='BUTTON'){

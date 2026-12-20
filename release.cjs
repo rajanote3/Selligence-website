@@ -17,5 +17,6 @@ for(const [file,html] of Object.entries(require('./services.cjs').render(fs.read
 }
 for(const [name,html] of Object.entries(require('./insights.cjs').render(fs.readFileSync('index.html','utf8').replace(/\r\n/g,'\n'))))fs.writeFileSync(path.join(dir,name),html)
 fs.writeFileSync(path.join(dir,'portfolio.html'),require('./portfolio.cjs').render(fs.readFileSync('index.html','utf8').replace(/\r\n/g,'\n')))
+for(const [name,html] of Object.entries(require('./business.cjs').render(fs.readFileSync('index.html','utf8').replace(/\r\n/g,'\n'))))fs.writeFileSync(path.join(dir,name),html)
 console.log('Source commit',commit)
 console.log('Release folder',dir)

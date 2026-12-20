@@ -2,7 +2,8 @@
 const fs=require('node:fs'),path=require('node:path')
 const [src,out]=process.argv.slice(2)
 const sql='CREATE TABLE daily_counts (day TEXT NOT NULL, event TEXT NOT NULL, total INTEGER NOT NULL, PRIMARY KEY(day,event));'
-const files={},events=['booking-click','enquiry-click','studio-score','studio-download','studio-generative','studio-analyse']
+const executive=require('./executive.cjs')
+const files={},events=['case-coles','case-nab','case-credit','case-digital','booking-click','enquiry-click','studio-score','studio-download','studio-generative','studio-analyse']
 const base='application/vnd.openxmlformats-officedocument.'
 const types={html:'text/html; charset=utf-8',xml:'application/xml',txt:'text/plain',png:'image/png',svg:'image/svg+xml',pdf:'application/pdf',docx:base+'wordprocessingml.document',xlsx:base+'spreadsheetml.sheet',pptx:base+'presentationml.presentation'}
 const headers=Object.fromEntries(fs.readFileSync(path.join(src,'_headers'),'utf8').trim().split(/\r?\n/).slice(1).map(l=>{const i=l.indexOf(':');return [l.slice(0,i).trim(),l.slice(i+1).trim()]}))
@@ -19,6 +20,7 @@ for(const name of fs.readdirSync(src)){
 }
 async function handle(request,env){
  const url=new URL(request.url),p=url.pathname
+ if(p==='/executive')return executive(request,env)
  if(p.startsWith('/events/')){
   const event=p.slice(8)
   if(request.method!=='POST'||!events.includes(event)||request.headers.get('Origin')!==url.origin||request.headers.get('Sec-Fetch-Site')!=='same-origin')return new Response(null,{status:403})
@@ -42,7 +44,7 @@ function emit(name,data){
  const f=path.join(out,name)
  fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,data)
 }
-emit('server/index.js','const files='+JSON.stringify(files)+',events='+JSON.stringify(events)+',headers='+JSON.stringify(headers)+';\nexport default {fetch:'+handle.toString()+'}')
+emit('server/index.js','const executive='+executive.toString()+';\nconst files='+JSON.stringify(files)+',events='+JSON.stringify(events)+',headers='+JSON.stringify(headers)+';\nexport default {fetch:'+handle.toString()+'}')
 emit('.openai/hosting.json',JSON.stringify({d1:'DB',r2:null}))
 emit('.openai/drizzle/0000_daily_counts.sql',sql)
 emit('.openai/drizzle/meta/_journal.json',JSON.stringify({version:'7',dialect:'sqlite',entries:[{idx:0,version:'6',when:1797686400000,tag:'0000_daily_counts',breakpoints:true}]}))
