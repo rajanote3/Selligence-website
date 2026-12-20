@@ -40,7 +40,7 @@ for(const [name,html] of Object.entries(services)){
 assert.equal(page.match(/class="skills"/g).length,6)
 assert(fs.readFileSync('favicon.png').readUInt32BE(16)===192)
 assert(page.includes('id="enquiry"'))
-assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<[/]loc>/g)].map(m=>m[1]),[canonical,...Object.keys(services).map(n=>canonical+n.slice(0,-5)),canonical+'ai-lab',...require('./insights.cjs').routes.map(x=>canonical+x),canonical+'portfolio',...require('./business.cjs').routes.map(s=>canonical+s),...require('./industries.cjs').routes.map(s=>canonical+s),canonical+'innovation',canonical+'studio'])
+assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<[/]loc>/g)].map(m=>m[1]),[canonical,...Object.keys(services).map(n=>canonical+n.slice(0,-5)),canonical+'ai-lab',...require('./insights.cjs').routes.map(x=>canonical+x),canonical+'portfolio',...require('./business.cjs').routes.map(s=>canonical+s),...require('./industries.cjs').routes.map(s=>canonical+s),canonical+'innovation',canonical+'studio',canonical+'experience'])
 console.log('Passed canonical URL, crawl rules, organisation, website, icon and sitemap checks.')
 
 const cases = page.split('id="cases"')[1].split('Raja’s earlier career')[0]
@@ -313,4 +313,32 @@ console.log('Passed industry links, image dimensions, metadata, FAQ and campaign
  const fs=require('fs')
  assert(mod.render(fs.readFileSync('index.html','utf8')).includes(mod.hash)&&fs.readFileSync('_headers','utf8').includes(mod.hash))
  console.log('Digital lending studio passed')
+}
+
+{
+ const mod=require('./experience.cjs'),nodes={},location={hash:''}
+ const el=id=>nodes[id]??={scrollIntoView(){},querySelector:()=>null}
+ let open
+ require('vm').runInNewContext(mod.code,{location,document:{getElementById:el},window:{addEventListener:(n,f)=>open=f}})
+ const hit=(key,n)=>nodes.panel.onclick({target:{closest:()=>({dataset:{key,n}})}})
+ const visit=name=>{location.hash='#'+name;open()}
+ assert(nodes.panel.innerHTML.includes('/studio'))
+ visit('decision')
+ assert(nodes.summary.innerHTML.includes('$2,000,000'))
+ nodes.panel.onchange({target:{dataset:{field:'budget'},value:'1000'}})
+ assert(nodes.summary.innerHTML.includes('$1,000,000 over budget'))
+ nodes.panel.onchange({target:{dataset:{pick:3},checked:false}})
+ assert(nodes.summary.innerHTML.includes('requires Customer onboarding'))
+ visit('portfolio');hit('method',1)
+ assert(nodes.panel.innerHTML.includes('Blocked by a missing prerequisite'))
+ visit('benefits');hit('scenario',1)
+ assert(nodes.panel.innerHTML.includes('4 selected')&&nodes.panel.innerHTML.includes('62% of target'))
+ hit('scenario',2);assert(nodes.panel.innerHTML.includes('91% of target'))
+ visit('governance')
+ for(let i=0;i<6;i++){hit('pillar',i);hit('check',i)}
+ hit('incident',3)
+ assert(nodes.panel.innerHTML.includes('6 / 6 reviewed')&&nodes.panel.innerHTML.includes('Recover'))
+ const fs=require('fs')
+ assert(mod.render(fs.readFileSync('index.html','utf8')).includes(mod.hash)&&fs.readFileSync('_headers','utf8').includes(mod.hash))
+ console.log('Experience hub and executive exercises passed')
 }
