@@ -57,7 +57,7 @@ function render(home){
    .replaceAll('href="#','href="/#').replace('href="/#"','href="/"')
   const link=id==='demo'?'/ai-lab#readiness':'/#'+id
   files[slug+'.html']=head+`<main>
-<section class="service"><a class="accent" href="/#services">← All services</a>
+<section class="service"><a class="accent" href="/#services">← All services</a> &nbsp; · &nbsp; <a class="accent" href="/industries">Industries →</a>
 <h1>${title}</h1><p class="lead">${headline}</p><p>${description}</p>
 <div class="row"><a class="button" href="/?service=${slug}#contact">Discuss your project ↗</a><a class="accent" href="${link}">${proof} →</a></div></section>
 <section><small>Working together</small><h2>What your team gets</h2><div class="areas">

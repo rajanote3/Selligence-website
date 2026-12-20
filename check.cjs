@@ -40,7 +40,7 @@ for(const [name,html] of Object.entries(services)){
 assert.equal(page.match(/class="skills"/g).length,6)
 assert(fs.readFileSync('favicon.png').readUInt32BE(16)===192)
 assert(page.includes('id="enquiry"'))
-assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<[/]loc>/g)].map(m=>m[1]),[canonical,...Object.keys(services).map(n=>canonical+n.slice(0,-5)),canonical+'ai-lab',...require('./insights.cjs').routes.map(x=>canonical+x),canonical+'portfolio',...require('./business.cjs').routes.map(s=>canonical+s)])
+assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<[/]loc>/g)].map(m=>m[1]),[canonical,...Object.keys(services).map(n=>canonical+n.slice(0,-5)),canonical+'ai-lab',...require('./insights.cjs').routes.map(x=>canonical+x),canonical+'portfolio',...require('./business.cjs').routes.map(s=>canonical+s),...require('./industries.cjs').routes.map(s=>canonical+s)])
 console.log('Passed canonical URL, crawl rules, organisation, website, icon and sitemap checks.')
 
 const cases = page.split('id="cases"')[1].split('Raja’s earlier career')[0]
@@ -247,4 +247,30 @@ async function checkExecutive(){
  console.log('Passed engagement pages, analytics script and owner-only dashboard checks.')
 }
 checkExecutive().catch(error=>{console.error(error);process.exitCode=1})
+
+
+const industry=require('./industries.cjs'),sectors=industry.render(page)
+assert.equal(Object.keys(sectors).length,6)
+const known=new Set([...xml.matchAll(/<loc>https:\/\/selligence.com.au([^<]+)/g)].map(m=>m[1]))
+for(const slug of industry.routes){
+ const html=sectors[slug+'.html']
+ assert(html.includes('rel="canonical" href="'+canonical+slug+'"'))
+ assert(html.includes('property="og:image" content="'+canonical+slug+'.png"'))
+ const image=fs.readFileSync(slug+'.png')
+ assert.equal(image.readUInt32BE(16),1200)
+ assert.equal(image.readUInt32BE(20),630)
+ for(const [,path] of html.matchAll(/href="(\/[^"#?]*)/g))assert(known.has(path)||fs.existsSync(path.slice(1)),path)
+ const graph=JSON.parse(html.split('<script type="application/ld+json">')[1].split('</script>')[0])['@graph']
+ if(slug!=='industries'){
+  assert.equal(graph[2].mainEntity.length,2)
+  for(const q of graph[2].mainEntity)assert(html.includes('<summary>'+q.name+'</summary><p>'+q.acceptedAnswer.text+'</p>'))
+ }
+}
+for(const [slug] of industry.sectors){
+ const seen=[],handlers={}
+ require('node:vm').runInNewContext(countCode,{navigator:{},URL,URLSearchParams,location:{pathname:'/'+slug,search:'?utm_source=linkedin&utm_medium=organic_social&utm_campaign=industry_'+slug+'&unknown=private'},fetch:url=>{seen.push(url);return Promise.resolve()},document:{referrer:'https://www.google.com/search?q=private',addEventListener:(name,fn)=>handlers[name]=fn}})
+ handlers.click({target:{closest:q=>q==='summary'?null:{hostname:'calendar.app.google',tagName:'A'}}})
+ assert.deepEqual(seen,['/events/view-'+slug,'/events/linkedin-'+slug,'/events/google-referral','/events/interest-'+slug,'/events/linkedin-interest-'+slug,'/events/booking-click'])
+}
+console.log('Passed industry links, image dimensions, metadata, FAQ and campaign checks.')
 
