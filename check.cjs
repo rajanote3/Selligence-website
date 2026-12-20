@@ -40,7 +40,7 @@ for(const [name,html] of Object.entries(services)){
 assert.equal(page.match(/class="skills"/g).length,6)
 assert(fs.readFileSync('favicon.png').readUInt32BE(16)===192)
 assert(page.includes('id="enquiry"'))
-assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<[/]loc>/g)].map(m=>m[1]),[canonical,...Object.keys(services).map(n=>canonical+n.slice(0,-5)),canonical+'ai-lab',...require('./insights.cjs').routes.map(x=>canonical+x),canonical+'portfolio'])
+assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<[/]loc>/g)].map(m=>m[1]),[canonical,...Object.keys(services).map(n=>canonical+n.slice(0,-5)),canonical+'ai-lab',...require('./insights.cjs').routes.map(x=>canonical+x),canonical+'portfolio',...require('./business.cjs').routes.map(s=>canonical+s)])
 console.log('Passed canonical URL, crawl rules, organisation, website, icon and sitemap checks.')
 
 const cases = page.split('id="cases"')[1].split('Raja’s earlier career')[0]
@@ -206,4 +206,45 @@ for(const [i,b] of matrix.entries()){
 }
 assert(fs.readFileSync('Capabilities.pdf').toString('latin1').includes('/Count 5'))
 console.log('Passed experience filters, matrix, recommendations and capability statement checks.')
+
+
+const engagement=require('./business.cjs'),publicPages=engagement.render(page)
+assert.equal(Object.keys(publicPages).length,5)
+for(const [filename,html] of Object.entries(publicPages)){
+ assert(html.includes('rel="canonical" href="'+canonical+filename.slice(0,-5)+'"'))
+ assert(!html.includes('/executive'))
+ assert(html.includes('href="/trust"')&&html.includes('href="/privacy"'))
+}
+const pathways=publicPages['work-with-selligence.html']
+for(const [name] of engagement.offers)assert(pathways.includes('<b>'+name+'</b>'))
+assert(pathways.includes(enquiryURL)&&pathways.includes(booking))
+assert(!xml.includes('/executive'))
+const countCode=fs.readFileSync('metrics.js','utf8').replace(/\r\n/g,'\n')
+for(const html of [page,lab,...Object.values(publicPages)]){
+ assert(html.includes('<script data-count>'+countCode+'</script>'))
+ assert(html.includes('sha256-'+require('node:crypto').createHash('sha256').update(countCode).digest('base64')))
+}
+async function checkExecutive(){
+ const execPage=require('./executive.cjs')
+ const url='https://example.org/executive'
+ const request=(email,id)=>new Request(url,{headers:{'oai-authenticated-user-email':email,'oai-authenticated-user-id':id}})
+ const owner='owner@example.org',env={EXECUTIVE_EMAIL:owner}
+ for(const [req,config,status] of [[new Request(url),env,401],[request(owner,''),env,401],[request('other@example.org','other'),env,403],[request(owner,'one'),{},403]]){
+  const res=await execPage(req,config)
+  assert.equal(res.status,status)
+  assert(res.headers.get('Cache-Control').includes('no-store'))
+  assert(!(await res.text()).includes('Page views'))
+ }
+ const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Australia/Melbourne'}).format(new Date())
+ const rows=[{day:today,event:'view-index',total:13},{day:today,event:'case-credit',total:4}]
+ env.DB={prepare:()=>({bind:()=>({all:async()=>({results:rows})})})}
+ const res=await execPage(request(owner,'one'),env),body=await res.text()
+ assert.equal(res.status,200)
+ assert(body.includes('Page views</span><strong>13</strong>'))
+ assert(body.includes('ANZ lending</span><b>4</b>'))
+ assert(!body.includes(owner))
+ assert(body.includes('Prior period unavailable'))
+ console.log('Passed engagement pages, analytics script and owner-only dashboard checks.')
+}
+checkExecutive().catch(error=>{console.error(error);process.exitCode=1})
 

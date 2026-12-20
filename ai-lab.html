@@ -1,4 +1,4 @@
-<!doctype html><html lang="en-AU"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1hr2RpMZg51RN1YFmJvREgsUgfeQkXuUknm/1ZlunF8=' 'sha256-rff9Ykgkwr0BFSQ27Y/BkTkDD0H6KjYi5zcNM5Bh6ww='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'self'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Consulting Studio | Business Requirements &amp; Readiness | Selligence</title>
+<!doctype html><html lang="en-AU"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qVZnU8q16vy3sDp8+EB4uUjd1Dij262WTKR2ba/CXEM=' 'sha256-rff9Ykgkwr0BFSQ27Y/BkTkDD0H6KjYi5zcNM5Bh6ww='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'self'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Consulting Studio | Business Requirements &amp; Readiness | Selligence</title>
 <meta name="description" content="Explore requirements, acceptance tests and AI pilot readiness with two free tools that run in your browser.">
 <link rel="canonical" href="https://selligence.com.au/ai-lab">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
@@ -91,7 +91,7 @@ input{accent-color:#806bff}
 .actions{border-top:1px solid var(--line);padding-top:16px}
 #output h3{line-height:1.35}
 @media print{.results{background:white!important}#output h3{break-after:avoid}#output p{orphans:3;widows:3}}
-</style>
+footer{flex-wrap:wrap;gap:14px 24px}footer a{overflow-wrap:anywhere}</style>
 <header><a class="brand" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Selligence Signature">
 <defs><linearGradient id="silk" x1="0" y1="1" x2=".85" y2="0"><stop stop-color="#a460ff"/><stop offset=".48" stop-color="#645aff"/><stop offset="1" stop-color="#5af6ff"/></linearGradient></defs>
 <path fill="url(#silk)" d="M91 5H45C13 5 0 41 28 54L60 68 19 68 6 95H51C88 95 98 58 71 46L39 32H78Z"/>
@@ -113,7 +113,7 @@ input{accent-color:#806bff}
 <p class="muted">Use fictional details only. Leave out personal, client and account information. Your brief stays in this tab unless you share it.</p>
 
 <button class="button" id="generative" hidden>Generate with AI →</button><button id="cancel" hidden>Cancel</button>
-<p id="availability" class="muted">On-device generation is unavailable here. Try a supported desktop Chrome browser with built-in AI enabled, or use a local example below.</p><div class="alternative"><b>Example-based drafting</b><p class="muted">Match your brief to prewritten scenarios for payments, lending, approvals, service, automation or bookings. This option uses no generative AI.</p><button id="analyse">Build example pack →</button></div>
+<p><a class="accent" href="/responsible-ai">How the Studio handles your brief →</a></p><p id="availability" class="muted">On-device generation is unavailable here. Try a supported desktop Chrome browser with built-in AI enabled, or use a local example below.</p><div class="alternative"><b>Example-based drafting</b><p class="muted">Match your brief to prewritten scenarios for payments, lending, approvals, service, automation or bookings. This option uses no generative AI.</p><button id="analyse">Build example pack →</button></div>
 </div>
 <div id="readiness" hidden><h2>AI Readiness Assessment</h2>
 <p>Think of one workflow. No or unsure scores 0, Partly scores 1 and Yes scores 2. Data permission, human review and recovery must all be in place before a pilot.</p>
@@ -129,12 +129,14 @@ input{accent-color:#806bff}
 <div class="actions"><button class="button" id="download">Download PDF ↓</button><button id="copy">Copy report</button><button id="print">Print / Save PDF</button>
 <textarea id="notes" hidden readonly aria-label="Report text"></textarea><span id="copyState" role="status"></span>
 <p>Want a second opinion? Book a call or send an enquiry. Your report stays here unless you share it.</p><a class="button" href="/?service=ai-and-automation#contact">Discuss with Selligence ↗</a></div></div>
-</div></div></main><footer><a href="/insights">Insights &amp; templates</a><a href="https://www.linkedin.com/in/rajasm/">LinkedIn recommendations ↗</a>Selligence Pty Ltd · Est. 2007 · Melbourne, Australia<a href="/Capabilities.pdf">Capability statement (PDF)</a><a href="#">Back to top ↑</a></footer><aside style="width:89%;max-width:1240px;margin:0 auto 32px;font-size:14px;color:#bfc6dc">We count page views and selected clicks in daily totals. Our analytics use no cookies and store no visitor IDs, briefs or form answers.</aside><script data-count>(() => {
+</div></div></main><footer><a href="/work-with-selligence">Work with Selligence</a><a href="/trust">Trust centre</a><a href="/privacy">Privacy</a><a href="/responsible-ai">Responsible AI</a><a href="/terms">Terms</a><a href="/insights">Insights &amp; templates</a><a href="https://www.linkedin.com/in/rajasm/">LinkedIn recommendations ↗</a>Selligence Pty Ltd · Est. 2007 · Melbourne, Australia<a href="/Capabilities.pdf">Capability statement (PDF)</a><a href="#">Back to top ↑</a></footer><aside style="width:89%;max-width:1240px;margin:0 auto 32px;font-size:14px;color:#bfc6dc">We count page views and selected clicks in daily totals. Our analytics use no cookies and store no visitor IDs, briefs or form answers.</aside><script data-count>(() => {
   if(navigator.doNotTrack==='1'||navigator.globalPrivacyControl||navigator.webdriver)return
   const count=event=>fetch('/events/'+event,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{})
   const page=location.pathname.replace(/^\//,'').replace(/\.html$/,'')||'index'
   if(/^[a-z-]+$/.test(page))count('view-'+page)
   document.addEventListener('click',e=>{
+    const summary=e.target.closest('summary')
+    if(summary&&['coles','nab','credit','digital'].includes(summary.parentElement.id)&&!summary.parentElement.open)count('case-'+summary.parentElement.id)
     const el=e.target.closest('a,button')
     if(!el)return
     if(el.tagName==='BUTTON'){
