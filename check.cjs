@@ -40,7 +40,7 @@ for(const [name,html] of Object.entries(services)){
 assert.equal(page.match(/class="skills"/g).length,6)
 assert(fs.readFileSync('favicon.png').readUInt32BE(16)===192)
 assert(page.includes('id="enquiry"'))
-assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<[/]loc>/g)].map(m=>m[1]),[canonical,...Object.keys(services).map(n=>canonical+n.slice(0,-5)),canonical+'ai-lab',...require('./insights.cjs').routes.map(x=>canonical+x),canonical+'portfolio',...require('./business.cjs').routes.map(s=>canonical+s),...require('./industries.cjs').routes.map(s=>canonical+s),canonical+'innovation'])
+assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<[/]loc>/g)].map(m=>m[1]),[canonical,...Object.keys(services).map(n=>canonical+n.slice(0,-5)),canonical+'ai-lab',...require('./insights.cjs').routes.map(x=>canonical+x),canonical+'portfolio',...require('./business.cjs').routes.map(s=>canonical+s),...require('./industries.cjs').routes.map(s=>canonical+s),canonical+'innovation',canonical+'studio'])
 console.log('Passed canonical URL, crawl rules, organisation, website, icon and sitemap checks.')
 
 const cases = page.split('id="cases"')[1].split('Raja’s earlier career')[0]
@@ -293,4 +293,24 @@ console.log('Passed industry links, image dimensions, metadata, FAQ and campaign
  }
  assert(require('fs').readFileSync('_headers','utf8').includes(mod.hash))
  console.log('Innovation Lab simulations and ten process comparisons passed')
+}
+
+{
+ const mod=require('./studio.cjs'),nodes={},location={hash:''}
+ const el=id=>nodes[id]??={scrollIntoView(){},querySelector:()=>null}
+ let open
+ require('vm').runInNewContext(mod.code,{location,document:{getElementById:el},window:{addEventListener:(n,f)=>open=f}})
+ const hit=(action,n)=>nodes.panel.onclick({target:{closest:()=>({dataset:{action,n}})}})
+ for(let i=0;i<8;i++){hit('stage',i);assert(nodes.panel.innerHTML.includes('Stage '+(i+1)))}
+ location.hash='#process';open()
+ for(let i=0;i<3;i++){hit('path',i);hit('node',4);assert(nodes.panel.innerHTML.includes('Step 5'))}
+ location.hash='#value';open()
+ assert(nodes.results.innerHTML.includes('170.0% ROI'))
+ nodes.panel.onchange({target:{dataset:{input:'share'},value:'0'}})
+ assert(nodes.results.innerHTML.includes('No payback'))
+ location.hash='#architecture';open()
+ for(let i=0;i<7;i++){hit('layer',i);assert(nodes.panel.innerHTML.includes('Component '+(i+1)))}
+ const fs=require('fs')
+ assert(mod.render(fs.readFileSync('index.html','utf8')).includes(mod.hash)&&fs.readFileSync('_headers','utf8').includes(mod.hash))
+ console.log('Digital lending studio passed')
 }
