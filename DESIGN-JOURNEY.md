@@ -14,7 +14,7 @@ That example captures the product decision behind the redesign. Show how Sellige
 
 Start with **07A**, the relationship-led Framer concept. It identifies banking as the specialism and makes clear who will work with the client. Bring the selected work closer to the headline, use 07C’s editorial layout and offer 07B’s interactive checkout example as an optional way to go deeper. Explore Webflow’s wide photographic openings and transitions between sections.
 
-**Status** — Direction selected for prototyping. The three 09 variants are proposals. The review reflects the founder’s judgement and an AI-assisted design critique. Customer preference and conversion impact remain open questions.
+**Status** — The founder selected a working hybrid after comparing three interactive variants. The full redesign is staged for review. The review reflects the founder’s judgement and an AI-assisted design critique. Customer preference and conversion impact remain open questions.
 
 **My role** — As founder and product owner, I set the audience, challenged the layouts, prioritised trust and selected the direction. I used Codex to explore alternatives and document trade-offs, and Framer and Webflow to generate draft designs. I kept the live site separate from the experiments.
 
@@ -72,6 +72,16 @@ Keep the headline, calls to action, project evidence and rest of the page identi
 4. **Who stands behind the work?** Pair professional endorsements with insights and a short principal profile. Keep the discovery call easy to find throughout.
 
 Use keyboard-operable case navigation, visible focus and expandable panels that announce their state. Preserve normal scrolling. Ensure the story still makes sense without animation, autoplay or hover.
+
+## What changed after comparing the prototypes
+
+I wanted the local identity of 09A, the quiet editorial pacing of 09B and a way to show more than one industry from 09C. The hybrid, **09D**, keeps the headline still while four photographs crossfade. The first view is always Melbourne. The ivory masthead and split practice section carry the editorial direction into the page.
+
+The next review raised a different question. Would a prospective client understand what it feels like to work with us? A workshop illustration now accompanies the engagement options. The exercises keep imagery outside their controls. This preserves the space needed to compare options, especially on small screens.
+
+The website includes illustrative AI-generated imagery. These scenes do not document specific engagements or identify client teams. The selection reflects founder review. Independent usability testing remains outstanding.
+
+[ v1.17 design system and review instructions ](SIGNATURE.md)
 
 ## How to challenge the decision
 

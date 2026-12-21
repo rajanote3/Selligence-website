@@ -6,6 +6,10 @@
 
 How can a consultancy show prospective clients what a business analyst actually does? This project takes four ordinary feature requests and makes the hidden decisions visible. Open index.html in a browser and choose Payments under Sample work.
 
+## Signature redesign · v1.17 review branch
+
+[Design system, asset guide and staging instructions](SIGNATURE.md). Run `node preview.cjs` and open [the local review index](http://127.0.0.1:8317/review) to see the assembled website. The original HTML files supply content and metadata to the build.
+
 ## Project ownership
 
 Raja Ramalingam, Founder & Principal Consultant at Selligence, defined the market, service areas and brand direction. He challenged the public pricing, clarified the history of the client work and supplied the professional context. OpenAI Codex assisted with drafting, design alternatives, implementation and automated checks.
