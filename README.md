@@ -1,5 +1,7 @@
 # Selligence · AI-assisted product development
 
+**[Product design & customer experience case study](DESIGN-JOURNEY.md)** — How Selligence explored six homepage concepts, weighed client privacy against personalisation and chose what to test next.
+
 [Live consultancy website](https://selligence.com.au) · [Review the interactive examples](index.html) · [Product decisions](CASE-STUDY.md)
 
 How can a consultancy show prospective clients what a business analyst actually does? This project takes four ordinary feature requests and makes the hidden decisions visible. Open index.html in a browser and choose Payments under Sample work.
