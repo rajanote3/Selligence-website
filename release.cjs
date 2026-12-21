@@ -22,5 +22,6 @@ for(const [name,html] of Object.entries(require('./industries.cjs').render(fs.re
 fs.writeFileSync(path.join(dir,'innovation.html'),require('./innovation.cjs').render(fs.readFileSync('index.html','utf8').replace(/\r\n/g,'\n')))
 fs.writeFileSync(path.join(dir,'studio.html'),require('./studio.cjs').render(fs.readFileSync('index.html','utf8').replace(/\r\n/g,'\n')))
 fs.writeFileSync(path.join(dir,'experience.html'),require('./experience.cjs').render(fs.readFileSync('index.html','utf8').replace(/\r\n/g,'\n')))
+require('./signature.cjs').build(dir)
 console.log('Source commit',commit)
 console.log('Release folder',dir)
